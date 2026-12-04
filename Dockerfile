@@ -12,7 +12,8 @@ RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir "fastapi>=0.115.0" "uvicorn[standard]>=0.32.0"
+    pip install --no-cache-dir "fastapi>=0.115.0" "uvicorn[standard]>=0.32.0" && \
+    pip uninstall -y setuptools pip
 
 # Stage 2: Runtime
 FROM debian:trixie-slim
