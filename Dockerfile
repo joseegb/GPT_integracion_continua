@@ -7,7 +7,7 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends && \
     rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" && \
+RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 # Stage 2: Runtime
@@ -15,14 +15,14 @@ FROM python:3.14-slim
 
 RUN apt-get update && apt-get upgrade -y --no-install-recommends && \
     rm -rf /var/lib/apt/lists/* && \
-    pip uninstall -y setuptools && \
+    pip uninstall -y setuptools || true && \
     pip install --no-cache-dir --upgrade pip && \
     useradd --create-home --shell /bin/bash appuser
 
 WORKDIR /app
 
 COPY --from=builder /install /usr/local
-RUN rm -rf /usr/local/lib/python3.14/site-packages/setuptools*
+RUN find / -iname "*setuptools*" -exec rm -rf {} + 2>/dev/null || true
 COPY app/ ./app/
 
 USER appuser
