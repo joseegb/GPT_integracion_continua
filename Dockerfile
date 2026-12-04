@@ -1,21 +1,30 @@
-# Etapa 1: Construcción de dependencias
+# Stage 1: Builder
 FROM python:3.14-slim AS builder
 
 WORKDIR /build
-COPY requirements.txt .
-RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
-# Etapa 2: Imagen final de ejecución
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" && \
+    pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+# Stage 2: Runtime
 FROM python:3.14-slim
+
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && \
+    rm -rf /var/lib/apt/lists/* && \
+    pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" && \
+    useradd --create-home --shell /bin/bash appuser
 
 WORKDIR /app
 
-# Crear usuario no-root por seguridad
-RUN useradd -m appuser
 COPY --from=builder /install /usr/local
 COPY app/ ./app/
 
 USER appuser
+
 EXPOSE 8000
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

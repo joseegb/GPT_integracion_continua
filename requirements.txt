@@ -1,8 +1,9 @@
-fastapi
-uvicorn
-pydantic
-pytest
-pytest-cov
-httpx
-ruff
-bandit
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pytest>=8.3.0
+pytest-cov>=6.0.0
+httpx>=0.28.0
+ruff>=0.8.0
+bandit>=1.8.0
+urllib3>=2.8.0
+setuptools>=78.1.1
