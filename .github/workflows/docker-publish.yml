@@ -25,28 +25,8 @@ jobs:
       - name: Descargar código
         uses: actions/checkout@v4
 
-      - name: Configurar Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Extraer metadatos y etiquetas (SHA + semver + rama)
-        id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-          tags: |
-            type=sha,prefix=sha-
-            type=semver,pattern={{version}}
-            type=ref,event=branch
-
-      - name: Construir imagen local para escaneo de seguridad
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          load: true
-          push: false
-          tags: local-scan:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+      - name: Construir imagen local para escaneo
+        run: docker build -t local-scan:latest .
 
       - name: Escaneo de vulnerabilidades de imagen (Trivy)
         uses: aquasecurity/trivy-action@0.28.0
@@ -66,12 +46,21 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Extraer metadatos y etiquetas
+        if: github.event_name != 'pull_request'
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=sha,prefix=sha-
+            type=ref,event=branch
+            type=ref,event=tag
+
       - name: Publicar imagen Docker versionada en GHCR
         if: github.event_name != 'pull_request'
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
+        run: |
+          for tag in $(echo "${{ steps.meta.outputs.tags }}" | tr ',' '\n'); do
+            docker tag local-scan:latest "$tag"
+            docker push "$tag"
+          done
