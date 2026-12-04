@@ -15,8 +15,8 @@ FROM python:3.14-slim
 
 RUN apt-get update && apt-get upgrade -y --no-install-recommends && \
     rm -rf /var/lib/apt/lists/* && \
+    rm -rf /usr/local/lib/python3.14/ensurepip && \
     pip uninstall -y setuptools || true && \
-    pip install --no-cache-dir --upgrade pip && \
     useradd --create-home --shell /bin/bash appuser
 
 WORKDIR /app
