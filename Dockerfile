@@ -1,28 +1,34 @@
 # Stage 1: Builder
-FROM python:3.14-slim AS builder
+FROM debian:trixie-slim AS builder
 
+ENV DEBIAN_FRONTEND=noninteractive
 WORKDIR /build
 
 RUN apt-get update && apt-get upgrade -y --no-install-recommends && \
+    apt-get install -y --no-install-recommends python3 python3-pip python3-venv && \
     rm -rf /var/lib/apt/lists/*
 
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir --prefix=/install -r requirements.txt
+RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" "urllib3>=2.8.0" && \
+    pip install --no-cache-dir -r requirements.txt
 
 # Stage 2: Runtime
-FROM python:3.14-slim
+FROM debian:trixie-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PATH="/opt/venv/bin:$PATH"
 
 RUN apt-get update && apt-get upgrade -y --no-install-recommends && \
+    apt-get install -y --no-install-recommends python3 && \
     rm -rf /var/lib/apt/lists/* && \
-    rm -rf /usr/local/lib/python3.14/ensurepip && \
-    pip uninstall -y setuptools || true && \
     useradd --create-home --shell /bin/bash appuser
 
 WORKDIR /app
 
-COPY --from=builder /install /usr/local
-RUN find / -iname "*setuptools*" -exec rm -rf {} + 2>/dev/null || true
+COPY --from=builder /opt/venv /opt/venv
 COPY app/ ./app/
 
 USER appuser
