@@ -23,7 +23,7 @@ jobs:
 
     steps:
       - name: Descargar código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Construir imagen local para escaneo
         run: docker build --no-cache -t local-scan:latest .
