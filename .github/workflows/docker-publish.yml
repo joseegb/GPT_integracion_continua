@@ -29,14 +29,14 @@ jobs:
         run: docker build -t local-scan:latest .
 
       - name: Escaneo de vulnerabilidades de imagen (Trivy)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: local-scan:latest
-          format: table
-          exit-code: "1"
-          ignore-unfixed: true
-          vuln-type: os,library
-          severity: CRITICAL,HIGH
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --exit-code 1 \
+            --ignore-unfixed \
+            --vuln-type os,library \
+            --severity CRITICAL,HIGH \
+            local-scan:latest
 
       - name: Iniciar sesión en GitHub Container Registry (GHCR)
         if: github.event_name != 'pull_request'
