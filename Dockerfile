@@ -15,12 +15,14 @@ FROM python:3.14-slim
 
 RUN apt-get update && apt-get upgrade -y --no-install-recommends && \
     rm -rf /var/lib/apt/lists/* && \
-    pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" && \
+    pip uninstall -y setuptools && \
+    pip install --no-cache-dir --upgrade pip && \
     useradd --create-home --shell /bin/bash appuser
 
 WORKDIR /app
 
 COPY --from=builder /install /usr/local
+RUN rm -rf /usr/local/lib/python3.14/site-packages/setuptools*
 COPY app/ ./app/
 
 USER appuser
