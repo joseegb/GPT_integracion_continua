@@ -39,3 +39,5 @@ def test_create_and_list_item() -> None:
 def test_create_item_invalid_price() -> None:
     response = client.post("/items", json={"name": "Error", "price": -5})
     assert response.status_code == 422
+def test_fallo_intencionado():
+    assert 1 == 2
