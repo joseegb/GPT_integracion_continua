@@ -1,0 +1,209 @@
+{
+  "updated_at": "2026-12-14T19:06:17.552772+00:00",
+  "total_runs": 50,
+  "success_runs": 50,
+  "success_rate_pct": 100.0,
+  "avg_duration_sec": 48.2,
+  "runs": [
+    {
+      "id": 49367837678,
+      "workflow": "CI - Integración Continua",
+      "branch": "develop",
+      "conclusion": "success",
+      "duration_sec": 25.0,
+      "created_at": "2026-12-14T19:03:48Z"
+    },
+    {
+      "id": 49367837651,
+      "workflow": "Docker - Escaneo Trivy y Publicación GHCR",
+      "branch": "develop",
+      "conclusion": "success",
+      "duration_sec": 61.0,
+      "created_at": "2026-12-14T19:03:48Z"
+    },
+    {
+      "id": 49367837604,
+      "workflow": "Security - Análisis Estático y Secretos",
+      "branch": "develop",
+      "conclusion": "success",
+      "duration_sec": 25.0,
+      "created_at": "2026-12-14T19:03:48Z"
+    },
+    {
+      "id": 49367444841,
+      "workflow": "CI - Integración Continua",
+      "branch": "feat/cd-deploy-rollback",
+      "conclusion": "success",
+      "duration_sec": 23.0,
+      "created_at": "2026-12-14T19:01:53Z"
+    },
+    {
+      "id": 49367444817,
+      "workflow": "Security - Análisis Estático y Secretos",
+      "branch": "feat/cd-deploy-rollback",
+      "conclusion": "success",
+      "duration_sec": 21.0,
+      "created_at": "2026-12-14T19:01:53Z"
+    },
+    {
+      "id": 49367444804,
+      "workflow": "Docker - Escaneo Trivy y Publicación GHCR",
+      "branch": "feat/cd-deploy-rollback",
+      "conclusion": "success",
+      "duration_sec": 51.0,
+      "created_at": "2026-12-14T19:01:53Z"
+    },
+    {
+      "id": 49367125868,
+      "workflow": "Docker - Escaneo Trivy y Publicación GHCR",
+      "branch": "feat/cd-deploy-rollback",
+      "conclusion": "success",
+      "duration_sec": 57.0,
+      "created_at": "2026-12-14T19:00:25Z"
+    },
+    {
+      "id": 49367125760,
+      "workflow": "Security - Análisis Estático y Secretos",
+      "branch": "feat/cd-deploy-rollback",
+      "conclusion": "success",
+      "duration_sec": 25.0,
+      "created_at": "2026-12-14T19:00:25Z"
+    },
+    {
+      "id": 49367125389,
+      "workflow": "CI - Integración Continua",
+      "branch": "feat/cd-deploy-rollback",
+      "conclusion": "success",
+      "duration_sec": 33.0,
+      "created_at": "2026-12-14T19:00:25Z"
+    },
+    {
+      "id": 47315409990,
+      "workflow": "Docker - Escaneo Trivy y Publicación GHCR",
+      "branch": "develop",
+      "conclusion": "success",
+      "duration_sec": 49.0,
+      "created_at": "2026-12-04T10:23:08Z"
+    },
+    {
+      "id": 47315409948,
+      "workflow": "CI - Integración Continua",
+      "branch": "develop",
+      "conclusion": "success",
+      "duration_sec": 19.0,
+      "created_at": "2026-12-04T10:23:08Z"
+    },
+    {
+      "id": 47315409887,
+      "workflow": "Security - Análisis Estático y Secretos",
+      "branch": "develop",
+      "conclusion": "success",
+      "duration_sec": 12.0,
+      "created_at": "2026-12-04T10:23:08Z"
+    },
+    {
+      "id": 47314194504,
+      "workflow": "Docker - Escaneo Trivy y Publicación GHCR",
+      "branch": "dependabot/pip/httpx-gte-0.29.0",
+      "conclusion": "success",
+      "duration_sec": 98.0,
+      "created_at": "2026-12-04T10:15:26Z"
+    },
+    {
+      "id": 47314194429,
+      "workflow": "CI - Integración Continua",
+      "branch": "dependabot/pip/httpx-gte-0.29.0",
+      "conclusion": "success",
+      "duration_sec": 39.0,
+      "created_at": "2026-12-04T10:15:26Z"
+    },
+    {
+      "id": 47314194407,
+      "workflow": "Security - Análisis Estático y Secretos",
+      "branch": "dependabot/pip/httpx-gte-0.29.0",
+      "conclusion": "success",
+      "duration_sec": 47.0,
+      "created_at": "2026-12-04T10:15:26Z"
+    },
+    {
+      "id": 47314183723,
+      "workflow": "Security - Análisis Estático y Secretos",
+      "branch": "dependabot/pip/setuptools-gte-84.2.1",
+      "conclusion": "success",
+      "duration_sec": 60.0,
+      "created_at": "2026-12-04T10:15:22Z"
+    },
+    {
+      "id": 47314183543,
+      "workflow": "CI - Integración Continua",
+      "branch": "dependabot/pip/setuptools-gte-84.2.1",
+      "conclusion": "success",
+      "duration_sec": 65.0,
+      "created_at": "2026-12-04T10:15:22Z"
+    },
+    {
+      "id": 47314183510,
+      "workflow": "Docker - Escaneo Trivy y Publicación GHCR",
+      "branch": "dependabot/pip/setuptools-gte-84.2.1",
+      "conclusion": "success",
+      "duration_sec": 96.0,
+      "created_at": "2026-12-04T10:15:22Z"
+    },
+    {
+      "id": 47314161720,
+      "workflow": "CI - Integración Continua",
+      "branch": "dependabot/pip/bandit-gte-1.9.4",
+      "conclusion": "success",
+      "duration_sec": 78.0,
+      "created_at": "2026-12-04T10:15:15Z"
+    },
+    {
+      "id": 47314161718,
+      "workflow": "Security - Análisis Estático y Secretos",
+      "branch": "dependabot/pip/bandit-gte-1.9.4",
+      "conclusion": "success",
+      "duration_sec": 45.0,
+      "created_at": "2026-12-04T10:15:15Z"
+    },
+    {
+      "id": 47314161693,
+      "workflow": "Docker - Escaneo Trivy y Publicación GHCR",
+      "branch": "dependabot/pip/bandit-gte-1.9.4",
+      "conclusion": "success",
+      "duration_sec": 100.0,
+      "created_at": "2026-12-04T10:15:15Z"
+    },
+    {
+      "id": 47314153274,
+      "workflow": "Docker - Escaneo Trivy y Publicación GHCR",
+      "branch": "dependabot/pip/pytest-gte-9.2.0",
+      "conclusion": "success",
+      "duration_sec": 76.0,
+      "created_at": "2026-12-04T10:15:12Z"
+    },
+    {
+      "id": 47314153245,
+      "workflow": "Security - Análisis Estático y Secretos",
+      "branch": "dependabot/pip/pytest-gte-9.2.0",
+      "conclusion": "success",
+      "duration_sec": 45.0,
+      "created_at": "2026-12-04T10:15:12Z"
+    },
+    {
+      "id": 47314153244,
+      "workflow": "CI - Integración Continua",
+      "branch": "dependabot/pip/pytest-gte-9.2.0",
+      "conclusion": "success",
+      "duration_sec": 84.0,
+      "created_at": "2026-12-04T10:15:12Z"
+    },
+    {
+      "id": 47314135096,
+      "workflow": "Security - Análisis Estático y Secretos",
+      "branch": "dependabot/pip/uvicorn-gte-0.55.0",
+      "conclusion": "success",
+      "duration_sec": 64.0,
+      "created_at": "2026-12-04T10:15:06Z"
+    }
+  ]
+}
