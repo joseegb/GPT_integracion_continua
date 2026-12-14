@@ -1,0 +1,42 @@
+name: Metrics - Registro de Ejecuciones y Dashboard
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  generate-dashboard:
+    name: Generar Dashboard de Métricas CI/CD
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Actualizar métricas y dashboard desde GitHub Actions API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update_metrics.py
+
+      - name: Publicar Dashboard en el resumen de la ejecución
+        run: cat docs/DASHBOARD.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Subir Dashboard y JSON como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-cd-metrics-dashboard
+          path: |
+            docs/DASHBOARD.md
+            docs/metrics.json
