@@ -116,12 +116,12 @@ Los workflows de GitHub Actions operan bajo el principio de mínimo privilegio (
 
 [x] 3.3 Workflow de integración continua (ci.yml con Ruff y Pytest >= 80 %)
 
-[ ] 3.4 Análisis estático de seguridad (Bandit/Gitleaks) y gestión de dependencias (Dependabot)
+[x] 3.4 Análisis estático de seguridad (Bandit/Gitleaks) y gestión de dependencias (Dependabot)
 
-[ ] 3.5 Construcción y publicación de imagen Docker versionada en GHCR
+[x] 3.5 Construcción y publicación de imagen Docker versionada en GHCR
 
-[ ] 3.6 Controles bloqueantes en PR y escaneo de vulnerabilidades en imagen (Trivy)
+[x] 3.6 Controles bloqueantes en PR y escaneo de vulnerabilidades en imagen (Trivy)
 
-[ ] 3.7 Despliegue continuo en entorno de pruebas y procedimiento de rollback
+[x] 3.7 Despliegue continuo en entorno de pruebas y procedimiento de rollback
 
-[ ] 3.8 Registro de ejecuciones y dashboard de métricas
+[x] 3.8 Registro de ejecuciones y dashboard de métricas
