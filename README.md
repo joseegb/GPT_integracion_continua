@@ -125,3 +125,7 @@ Controles automáticos en cada Pull Request: Gitleaks (detección de secretos), 
 [x] 3.7 Despliegue continuo en entorno de pruebas y procedimiento de rollback
 
 [x] 3.8 Registro de ejecuciones y dashboard de métricas
+
+## 🔁 Despliegue continuo y rollback
+
+Cada fusión en `develop` o `main` publica la imagen en GHCR y la despliega automáticamente en el entorno de pruebas, verificando `GET /health`. Si la verificación falla, se ejecuta un rollback automático a la imagen estable `:main` (tiempo de recuperación medido en la prueba 4.1: 9 segundos). El procedimiento manual está documentado en [`docs/ROLLBACK.md`](docs/ROLLBACK.md).
