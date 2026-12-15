@@ -107,7 +107,7 @@ test(scope): descripción — adición o ajuste de pruebas
 🔒 Gestión de secretos y seguridad
 Ningún secreto o credencial debe subirse al repositorio. El archivo .env está excluido en .gitignore.
 
-Los workflows de GitHub Actions operan bajo el principio de mínimo privilegio (permissions: contents: read por defecto) y utilizan GITHUB_TOKEN efímero o GitHub Secrets.
+Controles automáticos en cada Pull Request: Gitleaks (detección de secretos), Bandit (análisis estático del código), Trivy (vulnerabilidades CRITICAL/HIGH en la imagen Docker) y Dependabot (actualización de dependencias).
 
 📋 Estado de implementación del pipeline (Fase 3)
 [x] 3.1 Repositorio, protección de ramas (main/develop) y aplicación demostradora con tests (100 % cobertura)
