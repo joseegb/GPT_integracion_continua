@@ -21,7 +21,9 @@ Ecosistema DevOps reproducible basado en **GitHub Actions**, **Docker** y softwa
 ├── Dockerfile                  # Imagen multi-stage ligera y segura (usuario no-root)
 ├── docker-compose.yml          # Entorno de pruebas local reproducible con healthcheck
 └── requirements.txt            # Dependencias fijadas del proyecto
-🛠️ Stack tecnológico
+```
+
+## 🛠️ Stack tecnológico
 Lenguaje y Framework: Python 3.14 + FastAPI + Uvicorn
 
 Calidad y Testing: Ruff (linter/estilo) + Pytest + Pytest-cov (umbral mínimo obligatorio: 80 %)
