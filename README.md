@@ -89,7 +89,7 @@ Todo cambio debe desarrollarse en una rama nueva creada desde develop (feat/<nom
 
 Para integrar cambios en develop, abre una Pull Request verificando que:
 
-El workflow CI - Integración Continua finaliza en verde (Ruff sin errores y cobertura Pytest >= 80 %).
+Los 4 checks obligatorios del Ruleset finalizan en verde: CI (Ruff sin errores y cobertura Pytest >= 80 %), Bandit (análisis estático), Gitleaks (detección de secretos) y Trivy (vulnerabilidades de la imagen).
 
 La PR cuenta con la revisión/aprobación de al menos 1 compañero del equipo.
 
