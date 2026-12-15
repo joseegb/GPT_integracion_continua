@@ -26,7 +26,7 @@ Lenguaje y Framework: Python 3.14 + FastAPI + Uvicorn
 
 Calidad y Testing: Ruff (linter/estilo) + Pytest + Pytest-cov (umbral mínimo obligatorio: 80 %)
 
-Contenedores: Docker (multi-stage build sobre python:3.14-slim) y Docker Compose
+ Contenedores: Docker (multi-stage build sobre debian:trixie-slim, usuario no-root) y Docker Compose
 
 Orquestación CI/CD: GitHub Actions
 
