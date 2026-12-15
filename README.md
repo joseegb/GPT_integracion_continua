@@ -30,44 +30,56 @@ Calidad y Testing: Ruff (linter/estilo) + Pytest + Pytest-cov (umbral mínimo ob
 
 Orquestación CI/CD: GitHub Actions
 
-🚀 Arranque y pruebas en local
-Opción A: Entorno virtual Python (venv)
-Clonar el repositorio y situarse en develop:
+## 🚀 Arranque y pruebas en local
 
-Bash
-git clone [https://github.com/joseegb/GPT_integracion_continua.git](https://github.com/joseegb/GPT_integracion_continua.git)
+### Opción A: Entorno virtual Python (venv)
+
+Clonar el repositorio y situarse en `develop`:
+
+```bash
+git clone https://github.com/joseegb/GPT_integracion_continua.git
 cd GPT_integracion_continua
 git checkout develop
-Crear y activar el entorno virtual:
+```
 
-Windows (CMD / PowerShell):
+Crear y activar el entorno virtual.
 
-DOS
+Windows (PowerShell):
+
+```powershell
 python -m venv .venv
 .venv\Scripts\activate
+```
+
 Linux / macOS:
 
-Bash
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
 Instalar dependencias:
 
-Bash
+```bash
 pip install -r requirements.txt
+```
+
 Ejecutar controles de calidad y tests (los mismos que ejecuta CI):
 
-Bash
+```bash
 ruff check .
 pytest --cov=app --cov-report=term-missing --cov-fail-under=80
+```
+
 Levantar el servidor de desarrollo:
 
-Bash
+```bash
 uvicorn app.main:app --reload
-API disponible en http://localhost:8000
+```
 
-Documentación interactiva Swagger en http://localhost:8000/docs
-
-Comprobación de estado en http://localhost:8000/health
+- API disponible en http://localhost:8000
+- Documentación interactiva Swagger en http://localhost:8000/docs
+- Comprobación de estado en http://localhost:8000/health
 
 Opción B: Entorno contenedorizado con Docker Compose (un único comando)
 Si tienes Docker Desktop (o Docker Engine) instalado, puedes levantar el entorno de pruebas aislado ejecutando:
