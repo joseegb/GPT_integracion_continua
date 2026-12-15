@@ -83,18 +83,24 @@ uvicorn app.main:app --reload
 - Documentación interactiva Swagger en http://localhost:8000/docs
 - Comprobación de estado en http://localhost:8000/health
 
-Opción B: Entorno contenedorizado con Docker Compose (un único comando)
+### Opción B: Entorno contenedorizado con Docker Compose (un único comando)
+
 Si tienes Docker Desktop (o Docker Engine) instalado, puedes levantar el entorno de pruebas aislado ejecutando:
 
-Bash
+```bash
 docker compose up -d --build
-Verifica el estado del servicio en http://localhost:8000/health (debe devolver {"status":"ok","version":"0.1.0"}).
+```
+
+Verifica el estado del servicio en http://localhost:8000/health (debe devolver `{"status":"ok","version":"0.1.0"}`).
 
 Para detener y limpiar el entorno:
 
-Bash
+```bash
 docker compose down
-🌿 Flujo de trabajo Git (Gitflow) y reglas de contribución
+```
+
+
+## 🌿 Flujo de trabajo Git (Gitflow) y reglas de contribución
 Las ramas main y develop están protegidas mediante Rulesets en GitHub:
 
 Prohibido hacer push directo o force push sobre main y develop.
@@ -107,7 +113,7 @@ Los 4 checks obligatorios del Ruleset finalizan en verde: CI (Ruff sin errores y
 
 La PR cuenta con la revisión/aprobación de al menos 1 compañero del equipo.
 
-Convención de commits
+### Convención de commits
 Usamos Conventional Commits:
 
 feat(scope): descripción — nueva funcionalidad o etapa del pipeline
@@ -118,12 +124,14 @@ docs(scope): descripción — cambios en documentación (README.md, runbooks)
 
 test(scope): descripción — adición o ajuste de pruebas
 
-🔒 Gestión de secretos y seguridad
+## 🔒 Gestión de secretos y seguridad
 Ningún secreto o credencial debe subirse al repositorio. El archivo .env está excluido en .gitignore.
+
+Los workflows de GitHub Actions operan bajo el principio de mínimo privilegio (permissions: contents: read por defecto) y utilizan GITHUB_TOKEN efímero o GitHub Secrets.
 
 Controles automáticos en cada Pull Request: Gitleaks (detección de secretos), Bandit (análisis estático del código), Trivy (vulnerabilidades CRITICAL/HIGH en la imagen Docker) y Dependabot (actualización de dependencias).
 
-📋 Estado de implementación del pipeline (Fase 3)
+## 📋 Estado de implementación del pipeline (Fase 3)
 [x] 3.1 Repositorio, protección de ramas (main/develop) y aplicación demostradora con tests (100 % cobertura)
 
 [x] 3.2 Entorno de pruebas local reproducible (Dockerfile multi-stage + docker-compose.yml) y gestión de secretos
