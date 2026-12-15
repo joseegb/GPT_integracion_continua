@@ -9,7 +9,7 @@ Ecosistema DevOps reproducible basado en **GitHub Actions**, **Docker** y softwa
 ```text
 ├── app/
 │   ├── __init__.py
-│   └── main.py                 # API REST demostradora (endpoints / y /health)
+│   └── main.py                 # API REST demostradora (endpoints /health e /items)
 ├── tests/
 │   ├── __init__.py
 │   └── test_main.py            # Suite de pruebas unitarias con Pytest
