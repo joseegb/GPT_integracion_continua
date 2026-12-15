@@ -74,7 +74,7 @@ Si tienes Docker Desktop (o Docker Engine) instalado, puedes levantar el entorno
 
 Bash
 docker compose up -d --build
-Verifica el estado del servicio en http://localhost:8000/health (debe devolver {"status":"ok"}).
+Verifica el estado del servicio en http://localhost:8000/health (debe devolver {"status":"ok","version":"0.1.0"}).
 
 Para detener y limpiar el entorno:
 
