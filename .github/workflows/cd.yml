@@ -27,7 +27,7 @@ jobs:
 
     steps:
       - name: Descargar código y script de rollback
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Normalizar nombre del repositorio en minúsculas
         id: repo
