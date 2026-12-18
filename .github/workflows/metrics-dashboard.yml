@@ -34,7 +34,7 @@ jobs:
         run: cat docs/DASHBOARD.md >> $GITHUB_STEP_SUMMARY
 
       - name: Subir Dashboard y JSON como artefacto
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ci-cd-metrics-dashboard
           path: |
